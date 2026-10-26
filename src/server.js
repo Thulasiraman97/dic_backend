@@ -4,6 +4,8 @@ const bodyParser = require('body-parser');
 const connectDB = require('./config/db');
 const path = require('path');
 const dotenv = require('dotenv');
+const swaggerUi = require('swagger-ui-express');
+const swaggerSpec = require('./config/swagger');
 
 dotenv.config();
 
@@ -31,8 +33,16 @@ try {
   console.error('❌ Error loading admin routes:', error.message);
 }
 
+// Swagger UI
+app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerSpec, {
+  customSiteTitle: 'DISC Assessment API Docs',
+  swaggerOptions: {
+    persistAuthorization: true,
+  },
+}));
+
 app.get('/', (req, res) => {
-  res.send('DISC Assessment API is running...');
+  res.send('DISC Assessment API is running... Visit /api-docs for documentation.');
 });
 
 app.listen(PORT, '0.0.0.0', () => {

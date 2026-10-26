@@ -22,11 +22,11 @@ connectDB();
 
 const users = [
     {
-        "name": "Thulasiraman",
-        "email": "thulasiraman.s@wele.in",
-        "phone": "9043104868",
+        "name": "Sudhir",
+        "email": "sudhir.v@wele.in",
+        "phone": "9894511482",
         "gender": "Male",
-        "employeeId": "TH001"
+        "employeeId": "SH034"
     }
 
 ];
