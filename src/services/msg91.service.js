@@ -10,8 +10,8 @@ const TEMPLATE_ID = "62fbaa73d646b500b9095a12";
  */
 exports.sendOtp = async (mobile) => {
     try {
-        // Construct URL: BASE/otp?authkey=...&mobile=91...&template_id=...
-        const url = `${MSG91_URL}/otp?authkey=${AUTH_KEY}&mobile=91${mobile}&template_id=${TEMPLATE_ID}`;
+        // Construct URL: BASE/otp?authkey=...&mobile=91...&template_id=...&otp_expiry=2
+        const url = `${MSG91_URL}/otp?authkey=${AUTH_KEY}&mobile=91${mobile}&template_id=${TEMPLATE_ID}&otp_expiry=2`;
 
         // Msg91 expects a POST body, often with context. Their docs say body `{"APP":"App Name"}` is fine.
         const response = await axios.post(url, { APP: "DISC Assessment" });
